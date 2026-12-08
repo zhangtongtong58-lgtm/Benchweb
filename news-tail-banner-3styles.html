@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-o-theme="e.light">
+<head>
+<meta charset="UTF-8">
+<title>新闻稿页尾标注 · ClusterBench · 三种风格（明/暗双版本）</title>
+<!--
+  三种页尾介绍卡方向，同一文案、同一尺寸（1200×370），便于直接对比：
+  A = OAII 蓝头条式：延续「关于 XXX」标题条，最接近参照图；
+  B = 极简技术文档式：取消色块标题，用 // 注释、细线和层级排版；
+  C = 工程蓝图式：左侧品牌/超节点图形，右侧说明，信息型更强。
+  主题只覆盖 --c-* 变量；三张卡布局与明暗版本尺寸完全一致。
+  预览：#style=a|b|c&theme=e.light|e.dark
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@opensig/opendesign-token@0.1.1/fonts/font-harmony.css">
+<style>
+:root{
+  --font-body: HarmonyOS, Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --font-code: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --c-panel:#FFFFFF;
+  --c-panel-alt:#F6F8FA;
+  --c-code:#F6F8FA;
+  --c-border:rgba(0,0,0,.1);
+  --c-border-strong:#D0D7DF;
+  --c-text-1:rgba(0,0,0,.92);
+  --c-text-2:rgba(0,0,0,.8);
+  --c-text-3:rgba(0,0,0,.6);
+  --c-text-4:rgba(0,0,0,.4);
+  --c-primary:#0969DA;
+  --c-primary-active:#0D5EB8;
+  --c-red:#CF222E;
+  --c-green:#0BB151;
+  --c-chip-line:rgba(9,105,218,.25);
+  --c-chip-bg:rgba(9,105,218,.10);
+  --c-grid:rgba(9,105,218,.055);
+  --c-bar:linear-gradient(92deg,#0D5EB8 0%,#0969DA 58%,#2988F0 100%);
+  --c-blue-panel:linear-gradient(145deg,#08386F 0%,#0969DA 58%,#2E53FA 115%);
+  --c-blue-panel-line:rgba(255,255,255,.18);
+  --c-blue-panel-text:rgba(255,255,255,.72);
+}
+html[data-o-theme="e.dark"]{
+  --c-panel:#0D1117;
+  --c-panel-alt:#161B22;
+  --c-code:#1A2029;
+  --c-border:rgba(255,255,255,.15);
+  --c-border-strong:rgba(255,255,255,.25);
+  --c-text-1:rgba(255,255,255,.95);
+  --c-text-2:rgba(255,255,255,.8);
+  --c-text-3:rgba(255,255,255,.6);
+  --c-text-4:rgba(255,255,255,.4);
+  --c-primary:#4097F4;
+  --c-primary-active:#58A6FF;
+  --c-red:#CF222E;
+  --c-green:#33C168;
+  --c-chip-line:rgba(64,151,244,.30);
+  --c-chip-bg:rgba(64,151,244,.12);
+  --c-grid:rgba(64,151,244,.07);
+  --c-bar:linear-gradient(92deg,#0A4B93 0%,#166FCE 46%,#4097F4 100%);
+  --c-blue-panel:linear-gradient(145deg,#061C38 0%,#0A4B93 62%,#166FCE 120%);
+  --c-blue-panel-line:rgba(255,255,255,.16);
+  --c-blue-panel-text:rgba(255,255,255,.68);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/22px var(--font-body);background:#8C9099;padding:36px 0 64px;color:#111}
+.stage{width:1200px;margin:0 auto}
+.stage-hd{display:flex;align-items:center;gap:14px;margin-bottom:16px;color:#fff;font-size:13px}
+.stage-hd strong{font-size:15px}
+.stage-hd .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:736px;padding:4px 14px;font-size:12px;font-family:var(--font-code)}
+.stage-hd .btn{margin-left:auto;background:#fff;color:#111;border:0;border-radius:8px;padding:8px 18px;font-size:13px;cursor:pointer;font-weight:600}
+.stage-hd .btn:hover{background:#E2EDFD}
+.clip{width:1200px;height:370px;overflow:hidden;box-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hint{color:#fff;opacity:.8;font-size:12px;margin-top:14px;line-height:20px}
+.hint code{font-family:var(--font-code);background:rgba(255,255,255,.18);padding:1px 6px;border-radius:4px}
+.cert{position:relative;width:1200px;height:370px;overflow:hidden;font-family:var(--font-body);color:var(--c-text-1);background:var(--c-panel)}
+.cert[hidden]{display:none}
+.repo{
+  display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 11px;
+  font:12px/1 var(--font-code);color:var(--c-primary);white-space:nowrap;
+  background:var(--c-code);border:1px solid var(--c-border);border-radius:4px;
+}
+.repo svg{color:var(--c-text-4);flex:0 0 auto}
+.repo .cm{color:var(--c-primary)}
+
+/* ==================== A · OAII 蓝头条式 ==================== */
+.style-a .card{position:absolute;left:24px;right:24px;top:24px;height:322px;border:1px solid var(--c-border);border-radius:8px;overflow:hidden}
+.style-a .bar{height:58px;background:var(--c-bar);display:flex;align-items:center;gap:18px;padding:0 26px}
+.style-a .ttl{font:700 20px/1 var(--font-body);color:#fff;letter-spacing:.2px;white-space:nowrap}
+.style-a .ttl small{font:600 14px/1 var(--font-body);color:#CFE5FC;margin-left:3px}
+.style-a .bar-line{flex:1;height:1px;background:rgba(255,255,255,.32)}
+.style-a .bar-sub{font:400 14px/20px var(--font-body);color:rgba(255,255,255,.88);white-space:nowrap}
+.style-a .body{padding:20px 28px 0}
+.style-a .p{font:400 16px/30px var(--font-body);color:var(--c-text-2);text-align:justify}
+.style-a .p b{font-weight:600;color:var(--c-text-1)}
+.style-a .p .mono{font:600 15px/1 var(--font-code);color:var(--c-text-1)}
+.style-a .foot{position:absolute;left:28px;right:28px;bottom:18px;display:flex;align-items:center;justify-content:flex-end}
+.style-a .foot .repo{background:var(--c-panel-alt)}
+
+/* ==================== B · 极简技术文档式 ==================== */
+.style-b .card{
+  position:absolute;left:24px;right:24px;top:24px;height:322px;overflow:hidden;
+  border:1px solid var(--c-border);border-radius:8px;background:var(--c-panel);
+}
+.style-b .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c-primary)}
+.style-b .card::after{
+  content:"";position:absolute;right:0;top:0;width:360px;height:180px;pointer-events:none;
+  background-image:linear-gradient(var(--c-grid) 1px,transparent 1px),linear-gradient(90deg,var(--c-grid) 1px,transparent 1px);
+  background-size:22px 22px;
+  -webkit-mask-image:linear-gradient(215deg,#000,transparent 72%);mask-image:linear-gradient(215deg,#000,transparent 72%);
+}
+.style-b .head{position:relative;padding:20px 28px 0;display:flex;align-items:flex-start;gap:24px}
+.style-b .eyebrow{font:600 12px/18px var(--font-code);color:var(--c-red);letter-spacing:.04em}
+.style-b h2{margin-top:5px;font:700 25px/34px var(--font-body);letter-spacing:-.2px;color:var(--c-text-1)}
+.style-b .os{
+  position:relative;margin-left:auto;margin-top:5px;flex:0 0 auto;
+  font:600 11px/22px var(--font-code);color:var(--c-primary);letter-spacing:.05em;
+  border:1px solid var(--c-chip-line);background:var(--c-chip-bg);border-radius:4px;padding:0 9px;
+}
+.style-b .body{position:relative;margin:14px 28px 0;padding-top:15px;border-top:1px solid var(--c-border)}
+.style-b .p{font:400 15.5px/29px var(--font-body);color:var(--c-text-2);text-align:justify}
+.style-b .p b{font-weight:600;color:var(--c-text-1)}
+.style-b .p .mono{font:600 14.5px/1 var(--font-code);color:var(--c-text-1)}
+.style-b .foot{position:absolute;left:28px;right:28px;bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.style-b .sig{font:11.5px/18px var(--font-code);color:var(--c-text-4);letter-spacing:.04em}
+.style-b .sig b{font-weight:600;color:var(--c-text-3)}
+.style-b .repo{background:transparent;border:0;padding:0;height:24px}
+.style-b .repo::after{content:"";position:absolute}
+
+/* ==================== C · 工程蓝图式 ==================== */
+.style-c .card{
+  position:absolute;left:24px;right:24px;top:24px;height:322px;overflow:hidden;
+  display:grid;grid-template-columns:286px 1fr;
+  border:1px solid var(--c-border);border-radius:8px;background:var(--c-panel);
+}
+.style-c .brand{
+  position:relative;overflow:hidden;padding:22px 24px 20px;color:#fff;background:var(--c-blue-panel);
+  border-right:1px solid var(--c-blue-panel-line);display:flex;flex-direction:column;
+}
+.style-c .brand::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
+  background-size:24px 24px;
+  -webkit-mask-image:linear-gradient(145deg,#000,transparent 68%);mask-image:linear-gradient(145deg,#000,transparent 68%);
+}
+.style-c .brand::after{content:"";position:absolute;right:-90px;bottom:-90px;width:230px;height:230px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 30px rgba(255,255,255,.035),0 0 0 60px rgba(255,255,255,.025)}
+.style-c .b-top{position:relative;display:flex;align-items:center;justify-content:space-between;font:600 11px/18px var(--font-code);color:rgba(255,255,255,.6);letter-spacing:.08em}
+.style-c .nodes{position:relative;margin:22px 0 16px;display:grid;grid-template-columns:repeat(3,25px);grid-template-rows:repeat(3,25px);gap:7px}
+.style-c .nodes i{display:block;border:1px solid rgba(255,255,255,.28);border-radius:4px;background:rgba(255,255,255,.10)}
+.style-c .nodes i.m{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.45)}
+.style-c .nodes i.on{background:#fff;border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.1)}
+.style-c .brand-name{position:relative;font:700 30px/38px var(--font-body);letter-spacing:-.5px}
+.style-c .brand-name small{font:600 15px/1 var(--font-body);position:relative;top:-12px;color:#CFE5FC}
+.style-c .brand-sub{position:relative;margin-top:3px;font:13px/20px var(--font-body);color:var(--c-blue-panel-text)}
+.style-c .brand-en{position:relative;margin-top:auto;padding-top:12px;border-top:1px solid var(--c-blue-panel-line);font:10.5px/17px var(--font-code);color:rgba(255,255,255,.55);letter-spacing:.08em}
+.style-c .content{position:relative;padding:20px 28px 18px;display:flex;flex-direction:column;min-width:0}
+.style-c .eyebrow{font:600 11px/17px var(--font-code);color:var(--c-red);letter-spacing:.05em}
+.style-c h2{margin-top:4px;font:700 23px/32px var(--font-body);color:var(--c-text-1);letter-spacing:-.2px;white-space:nowrap}
+.style-c .p{margin-top:12px;font:400 14px/25px var(--font-body);color:var(--c-text-2);text-align:justify}
+.style-c .p b{font-weight:600;color:var(--c-text-1)}
+.style-c .p .mono{font:600 13px/1 var(--font-code);color:var(--c-text-1)}
+.style-c .foot{margin-top:auto;padding-top:11px;border-top:1px solid var(--c-border);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.style-c .oss{display:flex;align-items:center;gap:7px;font:11px/18px var(--font-code);color:var(--c-green);white-space:nowrap}
+.style-c .oss i{width:5px;height:5px;border-radius:50%;background:var(--c-green)}
+.style-c .repo{height:24px;padding:0;background:transparent;border:0;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="stage-hd">
+    <strong id="styleTitle">A · OAII 蓝头条式</strong>
+    <span class="pill" id="themeName">Light</span>
+    <span class="pill">1200×370 · 三风格</span>
+    <button class="btn" onclick="cycleStyle()">切换风格 A / B / C</button>
+    <button class="btn" style="margin-left:0" onclick="toggleTheme()">切换 明 / 暗</button>
+  </div>
+
+  <div class="clip">
+    <!-- A：最接近 OAII 参照图 -->
+    <section class="cert style-a" id="styleA">
+      <div class="card">
+        <div class="bar">
+          <div class="ttl">关于 ClusterBench<small>®</small></div>
+          <div class="bar-line"></div>
+          <div class="bar-sub">通用计算超节点性能基准测试</div>
+        </div>
+        <div class="body"><p class="p">
+          面向新一代通算超节点产品，中国电子技术标准化研究院牵头研制一套性能基准测试工具
+          <span class="mono">ClusterBench®</span>。测试对象支持 UB、CXL、RDMA 及 TCP 互联协议构成的通用计算池化集群系统，
+          不仅包含服务器硬件设备、交换机、共享存储（可选），也包括运行在硬件上的操作系统、虚拟化 hypervisor、
+          基础运行时库、领域加速库等。测试负载基于虚拟化部署或 Docker 部署方式，允许用户使能软硬件协同调优，
+          可以优化操作系统系统配置参数，以及虚拟化软件栈性能相关配置参数。<b>源代码已在 Gitcode 平台开源。</b>
+        </p></div>
+        <div class="foot"><span class="repo">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="3.6" r="1.7"/><circle cx="4" cy="12.4" r="1.7"/><circle cx="12" cy="6" r="1.7"/><path d="M4 5.3v5.4M12 7.7c0 2.2-2 2.6-4 3.1"/></svg>
+          <span class="cm">gitcode.com/benchmark-sig/ClusterBench</span><span>↗</span>
+        </span></div>
+      </div>
+    </section>
+
+    <!-- B：工程师文档气质，注释标题 + 细线分层 -->
+    <section class="cert style-b" id="styleB" hidden>
+      <div class="card">
+        <div class="head">
+          <div><div class="eyebrow">// 关于 ClusterBench</div><h2>通用计算超节点性能基准测试</h2></div>
+          <span class="os">OPEN SOURCE ↗</span>
+        </div>
+        <div class="body"><p class="p">
+          面向新一代通算超节点产品，中国电子技术标准化研究院牵头研制一套性能基准测试工具
+          <span class="mono">ClusterBench®</span>。测试对象支持 UB、CXL、RDMA 及 TCP 互联协议构成的通用计算池化集群系统，
+          不仅包含服务器硬件设备、交换机、共享存储（可选），也包括运行在硬件上的操作系统、虚拟化 hypervisor、
+          基础运行时库、领域加速库等。测试负载基于虚拟化部署或 Docker 部署方式，允许用户使能软硬件协同调优，
+          可以优化操作系统系统配置参数，以及虚拟化软件栈性能相关配置参数。<b>源代码已在 Gitcode 平台开源。</b>
+        </p></div>
+        <div class="foot">
+          <span class="sig"><b>GCC Benchmark</b> · GENERAL COMPUTING SUPERPOD</span>
+          <span class="repo">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="3.6" r="1.7"/><circle cx="4" cy="12.4" r="1.7"/><circle cx="12" cy="6" r="1.7"/><path d="M4 5.3v5.4M12 7.7c0 2.2-2 2.6-4 3.1"/></svg>
+            <span class="cm">gitcode.com/benchmark-sig/ClusterBench</span><span>↗</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- C：品牌产品卡 + 说明文本，适合全站统一工具推荐 -->
+    <section class="cert style-c" id="styleC" hidden>
+      <div class="card">
+        <div class="brand">
+          <div class="b-top"><span>CLUSTER / 01</span><span>OAII · GCC</span></div>
+          <div class="nodes" aria-hidden="true"><i></i><i class="m"></i><i></i><i class="m"></i><i class="on"></i><i class="m"></i><i></i><i class="m"></i><i></i></div>
+          <div class="brand-name">ClusterBench<small>®</small></div>
+          <div class="brand-sub">通用计算池化集群性能基准</div>
+          <div class="brand-en">GENERAL COMPUTING SUPERPOD<br>PERFORMANCE BENCHMARK</div>
+        </div>
+        <div class="content">
+          <div class="eyebrow">// 关于 ClusterBench</div>
+          <h2>通用计算超节点性能基准测试</h2>
+          <p class="p">
+            面向新一代通算超节点产品，中国电子技术标准化研究院牵头研制一套性能基准测试工具
+            <span class="mono">ClusterBench®</span>。测试对象支持 UB、CXL、RDMA 及 TCP 互联协议构成的通用计算池化集群系统，
+            不仅包含服务器硬件设备、交换机、共享存储（可选），也包括运行在硬件上的操作系统、虚拟化 hypervisor、
+            基础运行时库、领域加速库等。测试负载基于虚拟化部署或 Docker 部署方式，允许用户使能软硬件协同调优，
+            可以优化操作系统系统配置参数，以及虚拟化软件栈性能相关配置参数。<b>源代码已在 Gitcode 平台开源。</b>
+          </p>
+          <div class="foot">
+            <span class="oss"><i></i>OPEN SOURCE</span>
+            <span class="repo">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="3.6" r="1.7"/><circle cx="4" cy="12.4" r="1.7"/><circle cx="12" cy="6" r="1.7"/><path d="M4 5.3v5.4M12 7.7c0 2.2-2 2.6-4 3.1"/></svg>
+              <span class="cm">gitcode.com/benchmark-sig/ClusterBench</span><span>↗</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <p class="hint">三张卡均为 <code>1200×370</code>。点击按钮切换风格与主题；F12 选中当前 <code>.cert</code> →「Capture node screenshot」可导出当前版本。</p>
+</div>
+<script>
+var STYLE='a', THEME='e.light';
+var names={a:'A · OAII 蓝头条式',b:'B · 极简技术文档式',c:'C · 工程蓝图式'};
+function render(){
+  ['a','b','c'].forEach(function(s){document.getElementById('style'+s.toUpperCase()).hidden=(s!==STYLE);});
+  document.documentElement.setAttribute('data-o-theme',THEME);
+  document.getElementById('themeName').textContent=THEME==='e.dark'?'Dark':'Light';
+  document.getElementById('styleTitle').textContent=names[STYLE];
+  try{location.hash='style='+STYLE+'&theme='+THEME;}catch(e){}
+}
+function cycleStyle(){STYLE=STYLE==='a'?'b':STYLE==='b'?'c':'a';render();}
+function toggleTheme(){THEME=THEME==='e.dark'?'e.light':'e.dark';render();}
+(function(){
+  var m=location.hash.match(/style=([abc])/);if(m)STYLE=m[1];
+  var t=location.hash.match(/theme=(e\.(?:light|dark))/);if(t)THEME=t[1];
+  render();
+})();
+</script>
+</body>
+</html>
