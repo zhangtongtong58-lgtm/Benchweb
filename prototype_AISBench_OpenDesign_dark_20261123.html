@@ -145,14 +145,14 @@ main{padding-top:var(--header-height)}/* v0.34：顶栏改 fixed 后主体补等
    .od-btn-view（表格行内 outline sm 28px「查看」）等价适配（配方数值不变） */
 
 /* ==================== Hero（首页：左文右动图） ==================== */
-.hero{border-bottom:1px solid var(--color-border);padding:64px 0 56px;background-image:linear-gradient(rgba(9,105,218,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(9,105,218,.05) 1px,transparent 1px);background-size:24px 24px}/* v0.35 评审修复 P2-21：对齐重设计 L62——方格网格肌理+底部分隔线+padding 64/56（§5） */
+.hero{border-bottom:1px solid var(--color-border);padding:48px 0 40px;background-image:linear-gradient(rgba(9,105,218,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(9,105,218,.05) 1px,transparent 1px);background-size:24px 24px}/* 2026-12-16 用户裁决：banner 高度=主站 hero.mini 同规格 padding 48/40（内容双行标题+双行简介更多，总高 344px 比主站 279px 略高属预期；动图已缩小不再撑高） */
 .hero-split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.hero h1{font-size:var(--fs-display3);line-height:var(--lh-display3);color:var(--color-text-1);margin:16px 0 12px;font-weight:700}/* v0.38：字体大小对齐 GCC Benchmark（--fs-display3:40px / --lh-display3:56px）；去掉 white-space:nowrap 允许 AISBench: 后换行 */
+.hero h1{font-size:var(--fs-h1);line-height:var(--lh-h1);color:var(--color-text-1);margin:16px 0 12px;font-weight:700}/* 2026-12-16：字号与主站 banner 一致（fs-h1 32px/44px）+margin 16/12 同规格 */
 .hero h1 em{font-style:normal;color:var(--color-primary)}
 .hero .sub{font-size:var(--fs-text1);line-height:var(--lh-text1);color:var(--color-text-3);max-width:660px}/* v0.37 对齐主页面 L67：副题宽度上限 560px→660px */
-.hero-cta{margin-top:28px;display:flex;gap:12px}/* v0.37 对齐主页面 L68 逐字（删 flex-wrap——本页 CTA 均为双按钮一行布局，不触发换行） */
-.hero.mini{padding:48px 0 40px}/* 对齐重设计 L63 */
-.hero.mini h1{font-size:var(--fs-display3);line-height:50px}/* v0.37 对齐主页面 L63-65：mini hero 标题 32px→40px/50px（字重 700 与 margin 16px 0 12px 由 .hero h1 继承 = 主页面 .hero h1 原值；#42 的 clamp+nowrap 仅作用于首页 split-hero，mini 为通栏无溢出风险） */
+.hero-cta{margin-top:28px;display:flex;gap:12px}/* 与主站 hero.mini CTA 上间距 28px 同规格 */
+.hero.mini{padding:24px 0 20px}/* 决策 #96：mini hero padding 48/40→24/20 */
+.hero.mini h1{font-size:var(--fs-display3);line-height:44px}/* 决策 #96：mini hero 标题行高 50→44px 配合缩减的 padding */
 /* v0.37：.hero.mini .sub 14px 覆盖删除——副题继承 .hero .sub 16px/24px = 主页面 mini-hero 行为 */
 
 /* ==================== 筛选器下拉 ==================== */
@@ -256,7 +256,7 @@ main{padding-top:var(--header-height)}/* v0.34：顶栏改 fixed 后主体补等
 .mhd h3{font-size:var(--fs-h3);line-height:var(--lh-h3);font-weight:700}/* v0.37 对齐主页面 L285：22px/30px/700（行高 token --lh-h3 复引） */
 .mhd .sub{font-size:var(--fs-tip);color:var(--color-text-3);margin-top:6px}/* v0.37 对齐主页面 L287（13px→--fs-tip 同值归并；间距 4px→6px） */
 .mclose{width:32px;height:32px;border:1px solid var(--color-border-control);border-radius:var(--radius-control);background:none;cursor:pointer;font-size:15px;color:var(--color-text-3);flex:none}/* v0.37 对齐主页面 L288 逐字：关闭钮改 32px 方框描边形态（原 --fs-h5 18px 消费点随之移除） */
-.mclose:hover{color:var(--color-accent-red);border-color:var(--color-accent-red)}/* v0.37 对齐主页面 L289 逐字（--color-accent-red 第 2 消费点，见 :root 注释） */
+.mclose:hover{color:var(--color-primary);border-color:var(--color-primary)}/* 决策 #73：弹窗关闭按钮 hover 去红色，改为主色 */
 .mbody{padding:24px 32px 32px}/* v0.37 对齐主页面 L290 逐字 */
 .msec{margin-bottom:28px}/* v0.37 对齐主页面 L291 逐字：分节改纯间距，原分节分隔线与 :last-child 复位规则随之废止 */
 .msec>h4{font-size:var(--fs-text1);font-weight:var(--fw-bold);margin-bottom:12px;padding-left:10px;border-left:2px solid var(--color-primary)}/* v0.37 对齐主页面 L292 逐字：小节标题 14px→16px/600+主色竖条；直接子选择器——md 正文 h4 仍由 .msec.md h4（特异性更高）接管 */
@@ -280,7 +280,7 @@ main{padding-top:var(--header-height)}/* v0.34：顶栏改 fixed 后主体补等
 .ft-bot{border-top:1px solid var(--color-border);margin-top:32px;padding-top:16px;font-size:var(--fs-tip2);color:var(--color-text-4);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}/* v0.37 对齐主页面 L349 逐字 */
 
 /* ==================== AI 风格矢量动图 ==================== */
-.ai-anim{width:100%;height:auto}
+.ai-anim{width:280px;height:226px}/* 2026-12-16 用户裁决「banner 整体压缩一半」：动图 420px 高→226px（保 520:420 比例），配合 hero 间距压缩使 banner 总高≈276px 对齐主站 279px */
 @keyframes orbit{to{transform:rotate(360deg)}}
 @keyframes orbit-r{to{transform:rotate(-360deg)}}
 @keyframes pulse{0%,100%{opacity:.35;r:5}50%{opacity:1;r:7}}
@@ -336,23 +336,24 @@ main{padding-top:var(--header-height)}/* v0.34：顶栏改 fixed 后主体补等
   --btn-height:40px;
   --btn-padding:8px 24px;
   --btn-radius:8px;
-  --btn-bd-color:transparent;
-  --btn-bd-color-hover:transparent;
-  --btn-bg-color:var(--o-color-primary1);
-  --btn-bg-color-hover:var(--o-color-primary2);
-  --btn-color:var(--o-color-control5);
+  --btn-bd-color:var(--o-color-primary1);
+  --btn-bd-color-hover:var(--o-color-primary2);
+  --btn-bg-color:var(--o-color-control5);
+  --btn-bg-color-hover:var(--o-color-primary1-light);
+  --btn-color:var(--o-color-primary1);
   --btn-gap:6px;
   font-size:var(--o-font_size-text1);
-  /* o-btn-outline 变体以直接声明钉死透明底（--btn-bg-color 变量被其覆盖），
-     故主按钮配方在此以直接声明复核（0,2,0 特异性按源顺序胜出变体 0,1,0） */
-  background-color:var(--color-primary);
-  border-color:transparent;
-  color:var(--o-color-control5);
+  /* 2026-12-16 用户需求（修订）：首页「精度榜单/性能榜单」按钮白底，且 dark 模式做颜色适配——
+     底色走 --o-color-control5 token（亮=白 / 暗=深灰#242427 自动切换）、描边/文字走 primary1 token（亮#0969DA/暗#4097F4）、hover 走 primary1-light；
+     白底配方以直接声明复核（0,2,0 特异性胜出 o-btn-outline 变体） */
+  background-color:var(--o-color-control5);
+  border-color:var(--o-color-primary1);
+  color:var(--o-color-primary1);
 }
 .od-btn-hero.od-btn-hero:hover{
-  background-color:var(--color-primary-hover);
-  border-color:transparent;
-  color:var(--o-color-control5);
+  background-color:var(--o-color-primary1-light);
+  border-color:var(--o-color-primary2);
+  color:var(--o-color-primary1);
 }
 
 /* .btn.outline.sm（原型 L65-67，表格行内「查看」）→ OButton */
@@ -769,7 +770,7 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
       <o-form class="repro-row od-repro-form">
         <o-form-item>
           <template #label>复现方式：</template>
-          <o-select class="od-repro-sel" id="accRepro" v-model="accRepro" aria-label="复现方式">
+          <o-select class="od-repro-sel" id="accRepro" v-model="accRepro" aria-label="复现方式" @change="closeSelPop">
             <o-option label="官方论文复现" value="official"></o-option>
             <o-option label="统一方法复现" value="unified"></o-option>
           </o-select>
@@ -783,6 +784,8 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
       <div id="accNumWrap" v-show="accView === 'num'">
         <!-- v0.43（用户指令）：数据 20 名；:height=accTblH（mounted 实测表头+15 行）→ 视口固定 15 行高、表头钉住、余量表内滚动 -->
         <o-data-table ref="accTbl" class="od-tbl" :columns="accColumns" :data="accTableRows" :height="accTblH" row-key="id" border="row-frame" highlight-current-row></o-data-table>
+        <!-- 决策 #74：表格空态提示 -->
+        <div class="none" v-if="accTableRows.length === 0" style="text-align:center;padding:24px 0;">暂无数据</div>
       </div>
       <div id="accImgWrap" class="accchart" v-show="accView === 'img'">
         <div class="ytitle">分数</div>
@@ -820,14 +823,14 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
            原 ODropdown+OButton.od-fdd-btn 摹写与嵌套面板（搜索框/radio/checkbox/清除按钮）整体移除；
            v-model 数据接线不变（aisModel/aisChips/aisCtx/aisPrecs → aisFilteredRows/computed 与 watchers 原样生效） -->
       <div class="filters od-filters">
-        <o-select class="od-f-sel od-f-model" v-model="aisModel" filterable placeholder="模型" @options-visible-change="pinSelPop">
+        <o-select class="od-f-sel od-f-model" v-model="aisModel" filterable placeholder="模型" @options-visible-change="pinSelPop" @change="closeSelPop">
           <o-option v-for="m in modelOptions" :key="m" :label="m" :value="m"></o-option>
         </o-select>
         <!-- v0.44（用户缺陷⑧⑨）：max-tag-count=1 + 单行裁切 CSS + hover 折叠弹全选项（与精度筛选器同效果）；responsive 模式的内联宽度与裁切 CSS 冲突已弃用 -->
         <o-select class="od-f-sel" v-model="aisChips" multiple clearable :max-tag-count="1" show-fold-tags="hover" placeholder="芯片类型" @options-visible-change="pinSelPop">
           <o-option v-for="c in chipOptions" :key="c" :label="c" :value="c"></o-option>
         </o-select>
-        <o-select class="od-f-sel od-ctx-sel" v-model="aisCtx" placeholder="上下文" @options-visible-change="pinSelPop">
+        <o-select class="od-f-sel od-ctx-sel" v-model="aisCtx" placeholder="上下文" @options-visible-change="pinSelPop" @change="closeSelPop">
           <o-option label="1k/1k" value="1k/1k"></o-option>
           <o-option label="8k/8k" value="8k/8k"></o-option>
         </o-select>
@@ -858,6 +861,8 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
       </div>
       <!-- 🔶 .tblwrap>table.tbl → ODataTable（全量 12 条分页切片 aisPageRows，行「查看」formatter VNode）；.pager#aisPager → OPagination（prev/next 文本经④层 ::after 承接；.pg-note 走 #total 插槽） -->
       <o-data-table class="od-tbl" :columns="aisColumns" :data="aisPageRows" row-key="id" border="row-frame" highlight-current-row></o-data-table>
+      <!-- 决策 #74：表格空态提示 -->
+      <div class="none" v-if="aisPageRows.length === 0" style="text-align:center;padding:24px 0;">暂无数据</div>
       <o-pagination class="od-pager" id="aisPager" v-model:page="aisPage" :total="aisTotal" :page-size="perPage" :page-sizes="[10]" :layout="['pager', 'total']">
         <template #total="{ total, pageCount }">
           <span class="pg-note">共 {{ total }} 条 · 每页 10 条 · 第 {{ aisPage }}/{{ pageCount }} 页</span>
@@ -873,6 +878,8 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
       </div>
       <!-- 🔶 同上 → ODataTable（v0.43：12 条分页切片 smPageRows，每页 10 条与测评记录表等高）+ OPagination（复刻 #aisPager 配方） -->
       <o-data-table class="od-tbl" :columns="smColumns" :data="smPageRows" row-key="id" border="row-frame" highlight-current-row></o-data-table>
+      <!-- 决策 #74：表格空态提示 -->
+      <div class="none" v-if="smPageRows.length === 0" style="text-align:center;padding:24px 0;">暂无数据</div>
       <o-pagination class="od-pager" id="smPager" v-model:page="smPage" :total="smTotal" :page-size="perPage" :page-sizes="[10]" :layout="['pager', 'total']">
         <template #total="{ total, pageCount }">
           <span class="pg-note">共 {{ total }} 条 · 每页 10 条 · 第 {{ smPage }}/{{ pageCount }} 页</span>
@@ -1545,6 +1552,19 @@ const app = Vue.createApp({
           p.style.bottom="auto";p.style.right="auto";
         });
       });});
+    },
+    closeSelPop(){
+      /* 决策 #72：下拉框点击选项后自动关闭下拉面板（针对单选 OSelect；多选保持默认行为） */
+      var el=this.$el;
+      this.$nextTick(function(){
+        document.querySelectorAll(".o-popup").forEach(function(p){
+          if(el.contains(p))return;
+          var s=getComputedStyle(p);
+          if(s.display!=="none"&&s.visibility!=="hidden"&&p.getBoundingClientRect().height>=10){
+            p.style.display="none";
+          }
+        });
+      });
     },
     openAisModal(i){
       /* 🔶 原型 L1047-1084 openAisModal()：DOM 直写 → 状态字段；全部 kv 文案与数据表构建表达式逐字 */
