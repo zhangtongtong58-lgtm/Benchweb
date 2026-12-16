@@ -303,7 +303,7 @@ html[data-o-theme="e.dark"] .hero .badge{background:color-mix(in srgb,#CF222E 10
 @media(max-width:900px){.cl-layout{grid-template-columns:1fr}.cl-cases-row{grid-template-columns:1fr}}
 
 /* ---- 精彩活动楼层（2026-12-16 新增，参照 HiFloat 活动卡样式） ---- */
-.cl-act-sec{margin-top:48px}
+.cl-act-sec{margin-top:48px;padding-bottom:72px}/* 2026-12-16 用户需求：卡片与页脚分割线留足安全距离（对齐 .cl-layout 底距 72px） */
 .cl-act-card{display:flex;gap:24px;background:var(--color-bg-card);border:1px solid var(--color-border-control);border-radius:8px;padding:20px 24px;height:220px;align-items:stretch}/* 2026-12-16 用户需求：卡片高度 220px（内部紧凑适配） */
 .cl-act-img{width:260px;flex:none;border-radius:6px;overflow:hidden}
 .cl-act-img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -710,6 +710,9 @@ html[data-o-theme="e.dark"] .cl-zone .badge{background:color-mix(in srgb,#CF222E
 .gcc-fdd-panel .gcc-fdd-search .o_box-main{border:1px solid var(--color-border-control);border-radius:var(--radius-control);background-color:var(--color-bg-page)}
 .gcc-fdd-panel .gcc-fdd-search .o_box-main:hover{border-color:var(--color-border-control)}/* 原型 .fdd-search 无 hover 变色档，钉回常态 */
 .gcc-fdd-panel .gcc-fdd-search.o-input:focus-within .o_box-main{border-color:var(--o-color-primary1);box-shadow:none}
+/* 2026-12-16 用户需求（修订2）：dark 模式下拉筛选器搜索框底色=下拉面板同色 var(--o-color-fill2)，与面板融为一体（靠边框区分，不再用 #0D1117/#21262D） */
+html[data-o-theme="e.dark"] .gcc-fdd-panel .gcc-fdd-search .o_box-main,
+html[data-o-theme="e.dark"] .gcc-fdd-float-panel .gcc-fdd-search .o_box-main{background-color:var(--o-color-fill2)}
 
 /* ---- OTab 文字型页签通用（.ctabs / .ptabs / .cl-tabs 复刻）：
    head 底边框 + 24px 下间距（原型容器 margin-bottom 语义），nav 13px 灰字，active 蓝字加粗 + 2px 蓝锚条 ---- */
@@ -1178,11 +1181,11 @@ window['dayjs/plugin/customParseFormat'] = { js: window.dayjs_plugin_customParse
         <div><h2>测评记录表</h2><div class="ssub">勾选最多 6 行作为对比分析图数据源（默认前 6 行）</div></div>
         <!-- #87/#107：双Tab切换改为胶囊分段控件 -->
         <div class="seg" style="display:inline-flex">
-          <button type="button" :class="{active:cpuRecordTab===1}" @click="cpuRecordTab=1">纪录列表</button>
+          <button type="button" :class="{active:cpuRecordTab===1}" @click="cpuRecordTab=1">记录列表</button>
           <button type="button" :class="{active:cpuRecordTab===2}" @click="cpuRecordTab=2">对比图表</button>
         </div>
       </div>
-      <!-- #87：Tab1 纪录列表 -->
+      <!-- #87：Tab1 记录列表（2026-12-16 用户需求：由"纪录列表"改"记录列表"） -->
       <div v-show="cpuRecordTab===1">
       <!-- v2 改动：筛选器直接融合进表头列（原独立 .filters 行删除；架构列新增承载筛选） -->
       <o-card class="ov-card"><template #card>
@@ -1793,7 +1796,7 @@ function restorePage(){
 
 /* —— 页签状态（data-cv→cmpView、data-at→actTab、data-clt→clTab、suiteSeg→cmp1Tab/cmp4Tab） —— */
 var cmpView=ref(1);
-var cpuRecordTab=ref(1); /* #87：测评记录表双Tab（1=纪录列表，2=对比图表） */
+var cpuRecordTab=ref(1); /* #87：测评记录表双Tab（1=记录列表，2=对比图表） */
 var cmp1Tab=ref(0),cmp4Tab=ref(0);
 var cmp1Suite=0,cmp4Suite=0;                   /* L1049 逐字（普通变量） */
 var actTab=ref(1),clTab=ref(1);
