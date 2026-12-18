@@ -387,10 +387,23 @@ html[data-o-theme="e.dark"] .hero .badge{background:color-mix(in srgb,#CF222E 10
 select.sel{height:32px;border:1px solid var(--color-border-control);border-radius:var(--radius-control);background:var(--color-bg-page);font-size:var(--fs-tip1);color:var(--color-text-2);padding:0 8px;outline:none}
 
 /* ============ 统计卡（左 2px 竖色条 box-shadow:-2px 0 0 0，v0.14 两行布局） ============ */
-.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.stat{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:10px 16px;box-shadow:-2px 0 0 0 var(--stat-c,#0869DA)}
-.stat .v{font-size:24px;line-height:32px;font-weight:var(--fw-bold);font-family:var(--font-code)}
-.stat .k{font-size:var(--fs-tip2);color:var(--color-text-3);margin-top:0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.stat{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:16px 20px;box-shadow:-2px 0 0 0 var(--stat-c,#0869DA)}
+.stat .v{font-size:var(--fs-h1);line-height:var(--lh-h1);font-weight:var(--fw-bold);font-family:var(--font-code)}
+.stat .k{font-size:var(--fs-tip2);color:var(--color-text-3);margin-top:2px}
+/* v0.15 第二行：单张横跨整行的"测试数据"卡，311 与四套件条目同卡横排 */
+.stat2{margin-top:16px}
+.stat-wide .stat-wide-in{display:flex;align-items:center;gap:16px 40px;flex-wrap:wrap}
+.stat-wide .sw-main{flex:0 0 auto;min-width:120px}
+.stat-dist{display:flex;flex:1;justify-content:space-between;align-items:center;gap:12px 28px;flex-wrap:wrap}
+.stat-dist span{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-tip2);color:var(--color-text-3);white-space:nowrap}
+.stat-dist b{font:600 16px var(--font-code);color:var(--color-text-1)}
+.stat-dist em{font-style:normal;color:var(--color-text-4)}
+/* 首页 CPUBench tab 统计卡覆盖：六卡一行 + 降低高度 */
+.home-tool-section .stats{grid-template-columns:repeat(6,1fr)}
+.home-tool-section .stat{padding:10px 16px}
+.home-tool-section .stat .v{font-size:24px;line-height:32px}
+.home-tool-section .stat .k{margin-top:0}
 
 /* ============ 测评记录表（v0.12 合并表：勾选+四套件分数+三态排序） ============ */
 .ov-card{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-card)}
@@ -933,7 +946,7 @@ a.o-btn:hover,a.o-btn:focus,.o-btn:hover,.o-btn:focus{text-decoration:none}
 #cpuTblWrap .o-table-wrap{overflow:visible!important}
 /* 确保 ODataTable 内部表格不被裁切，允许超出容器宽度后由 #cpuTblWrap 提供滚动 */
 #cpuTblWrap .o-table{min-width:max-content}
-#homeCpuTblWrap{overflow:auto!important}
+#homeCpuTblWrap{overflow:auto!important;max-height:298px;overflow-y:auto}
 #homeCpuTblWrap .o-table-wrap{overflow:visible!important}
 #homeCpuTblWrap .o-table{min-width:max-content}
 #homeCpuTblWrap .o-table-inner-table{min-width:max-content;table-layout:auto!important}
@@ -1051,7 +1064,7 @@ a.o-btn:hover,a.o-btn:focus,.o-btn:hover,.o-btn:focus{text-decoration:none}
 .home-cluster-list{display:grid;gap:var(--o-r-grid-column-gutter);margin-top:var(--gap-6)}
 .home-cluster-list>section{min-width:0}
 .home-cluster-case-card{flex-direction:row;gap:var(--gap-5)}
-.home-cluster-case-cover{width:240px;flex:none;aspect-ratio:3/2;border-radius:var(--o-radius-l);overflow:hidden}
+.home-cluster-case-cover{width:260px;flex:none;aspect-ratio:3/2;border-radius:var(--o-radius-l);overflow:hidden}
 .home-cluster-case-cover img{display:block;width:100%;height:100%;object-fit:cover}
 .home-cluster-case-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gap-2)}
 .home-ais-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -1219,7 +1232,7 @@ window['dayjs/plugin/customParseFormat'] = { js: window.dayjs_plugin_customParse
           </section>
           <section class="home-tool-section home-cpu-table" aria-labelledby="homeCpuRecordsTitle">
             <div class="sec-hd">
-              <div><h2 id="homeCpuRecordsTitle">测评记录表</h2><div class="ssub">最新 10 条记录 · 勾选最多 6 行作为对比分析图数据源（默认前 6 行）</div></div>
+              <div><h2 id="homeCpuRecordsTitle">测评记录表</h2><div class="ssub">最新 10 条记录 · 勾选最多 6 行作为对比分析图数据源（默认前 4 行）</div></div>
               <div class="seg home-record-seg">
                 <button type="button" :class="{active:homeCpuRecordTab===1}" @click="homeCpuRecordTab=1">记录列表</button>
                 <button type="button" :class="{active:homeCpuRecordTab===2}" @click="homeCpuRecordTab=2">对比图表</button>
@@ -2264,7 +2277,7 @@ var homeCpuLatest=computed(function(){
   return CPU.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0;}).slice(0,10);
 });
 var homeCpuSel=reactive({});
-homeCpuLatest.value.forEach(function(r,i){if(i<6)homeCpuSel[r.id]=true;});
+homeCpuLatest.value.forEach(function(r,i){if(i<4)homeCpuSel[r.id]=true;});
 function homeSortList(list){
   if(homeCpuSort.col<0||!homeCpuSort.dir)return list.slice();
   var c=homeCpuSort.col;
