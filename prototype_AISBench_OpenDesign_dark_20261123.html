@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AISBench · AI 推理性能测评工具（Dark Demo）</title>
+<title>AISBench · AI 推理性能评测工具（Dark Demo）</title>
 <link rel="icon" type="image/png" sizes="64x64" href="assets/logo-ais-02.png">
 <!-- ① 主题 token（内部 @import responsive.token.css，无需手动引入）（🔆 dark demo：默认 e.dark 主题） -->
 <link rel="stylesheet" id="odTokenCss" href="https://cdn.jsdelivr.net/npm/@opensig/opendesign-token@0.1.1/themes/e.dark.token.css">
@@ -119,7 +119,7 @@ button{font-family:inherit}
 code,.mono{font-family:var(--font-code)}/* v0.37 对齐主页面 L38：补 code 元素（mdRender 产出 <code>，.msec.md code 特异性更高仍接管其配色/底纹） */
 /* 原型 L37 .badge 移除 → OTag + 第④层 .od-badge 等价适配（红色容器徽标配方不变） */
 
-/* ==================== 顶栏（v0.38：对齐 GCC Benchmark 顶栏——72px 固定不透明栏、logo 双行、导航左对齐紧随 logo（gap 40px）、全高导航项、选中态=主色+2px 底部下划线；导航项：首页/精度榜单/性能榜单/测评工具） ==================== */
+/* ==================== 顶栏（v0.38：对齐 GCC Benchmark 顶栏——72px 固定不透明栏、logo 双行、导航左对齐紧随 logo（gap 40px）、全高导航项、选中态=主色+2px 底部下划线；导航项：首页/精度榜单/性能榜单/评测工具） ==================== */
 .hd{position:fixed;top:0;left:0;right:0;height:var(--header-height);background:var(--color-bg-page);border-bottom:1px solid var(--color-border);z-index:101}
 .hd-in{max-width:1200px;margin:0 auto;padding:0 24px;height:var(--header-height);display:flex;align-items:center;gap:40px}
 .logo{display:flex;align-items:center;gap:10px;font:700 18px/24px var(--font-body);color:var(--color-text-1);cursor:pointer;white-space:nowrap}
@@ -168,7 +168,7 @@ main{padding-top:var(--header-height)}/* v0.34：顶栏改 fixed 后主体补等
 .chart-box{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:24px}/* v0.37 对齐主页面 L241 逐字 */
 .chart-hd{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap}/* v0.37 对齐主页面 L242 逐字 */
 .chart-hd .t{font-size:var(--fs-text1);font-weight:var(--fw-bold)}/* v0.37 对齐主页面 L243：卡标题 13px/浅灰→16px/600/默认 text-1 */
-.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--fs-tip2);color:var(--color-text-3);margin-top:16px}/* v0.37 对齐主页面 L244 逐字 */
+.legend{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-size:var(--fs-tip2);color:var(--color-text-3);margin-top:16px}/* v0.37 对齐主页面 L244 逐字 */
 .legend span{display:flex;align-items:center;gap:6px}/* v0.37 对齐主页面 L245：图例项文字与色点间距由 margin-right 配方改 span 内 gap（JS legend 已为 <span><span class="dot"></span>文字</span> 结构，无需改动） */
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}/* v0.37 对齐主页面 L246：色点升为全局类（取代原 .legend .dot） */
 #accScatter .tick{font-family:var(--font-code)}/* v0.36 复核修复 P2-26：散点图刻度字族同柱状图 .accgl span（mono，PRD ⑫「刻度样式同柱状图」）；SVG 展示属性无法引用 var()，故以类声明 */
@@ -217,7 +217,7 @@ main{padding-top:var(--header-height)}/* v0.34：顶栏改 fixed 后主体补等
 /* 原型 L159 .repro-row .sel{width:184px} 移除 → 第④层 .od-repro-sel 承接定宽 */
 /* v0.31：.scat-hd/.scat-t/.scat-sub 已删除（散点图卡片标题与说明行按用户验收调整移除） */
 
-/* ==================== v0.26：精度测评榜单概览卡片（首页） ==================== */
+/* ==================== v0.26：精度评测榜单概览卡片（首页） ==================== */
 .ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .ov-card{background:var(--color-bg-card);border:1px solid var(--color-border);border-radius:var(--radius-card);padding:18px 20px;cursor:pointer;transition:border-color var(--duration-s) var(--easing-standard)}/* v0.37：卡片白改走 token --color-bg-card（本页特有组件，主页面无对应类，几何/缓动不动） */
 .ov-card:hover{border-color:var(--color-primary)}/* v0.35 评审修复 P2-3：卡片不加阴影（§3.3/§9.3），hover 仅描边变主色 */
@@ -571,7 +571,7 @@ html[data-o-theme="e.dark"] .od-btn-hero.od-btn-hero{background-color:#16202f}
 .od-dlg .o-dlg-body-content{padding:0;width:100%;overflow:visible}
 .od-dlg .o-dlg-btn-close{display:none}
 
-/* 顶栏外链「测评工具 ↗」→ OLink（.nlink 配方的 scoped 保底，防库内复合类抢 specificity） */
+/* 顶栏外链「评测工具 ↗」→ OLink（.nlink 配方的 scoped 保底，防库内复合类抢 specificity） */
 a.od-nlink.od-nlink{
   position:relative;display:flex;align-items:center;gap:5px;
   font-size:var(--fs-tip1);color:var(--o-color-info1);
@@ -579,6 +579,10 @@ a.od-nlink.od-nlink{
   text-decoration:none;transition:color var(--duration-s);
 }
 a.od-nlink.od-nlink:hover{color:var(--o-color-primary1);text-decoration:none}
+
+/* 外联跳转图标（与计算性能基准评测平台一致） */
+.external-icon{flex:none;display:inline-block;width:24px;height:24px;vertical-align:middle}
+a.od-nlink .external-icon,a.od-ft-link .external-icon{margin-left:auto}
 
 /* G1：顶栏 nav → OMenu 水平受控（v0.38：逐字对齐 GCC Benchmark .gcc-nav L616-624） */
 .od-nav.o-menu{--menu-width:auto;--menu-bg-color:transparent;--menu-indicator-width:0;--menu-color:var(--o-color-info1);--menu-color-selected:var(--o-color-primary1);--menu-bg-color-hover:transparent;--menu-bg-color-selected:transparent;width:auto;min-width:0;height:var(--header-height);display:flex;flex-direction:row;align-items:center;background:transparent;gap:32px}
@@ -653,7 +657,7 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
       <o-menu-item value="nav-acc"><button class="nlink" id="nav-acc" @click="go('acc')">精度榜单</button></o-menu-item>
       <o-menu-item value="nav-perf"><button class="nlink" id="nav-perf" @click="go('perf')">性能榜单</button></o-menu-item>
       <o-menu-item value="nav-ext"><!-- v0.27：外链 OLink 化（原型 <a class="nlink">）；:hover-underline="false" 对齐 .nlink:hover 无下划线配方 -->
-        <o-link class="nlink od-nlink" href="https://github.com/AISBench/benchmark" target="_blank" rel="noopener" :hover-underline="false">测评工具 ↗</o-link>
+        <o-link class="nlink od-nlink" href="https://github.com/AISBench/benchmark" target="_blank" rel="noopener" :hover-underline="false">评测工具<svg class="external-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" aria-hidden="true"><path d="M12.7077 5.2806C12.7077 4.95843 12.4465 4.69727 12.1243 4.69727L6.26823 4.69727C5.34775 4.69727 4.60156 5.44346 4.60156 6.36393L4.60156 17.509C4.60156 18.4295 5.34775 19.1756 6.26823 19.1756L17.622 19.1756C18.5425 19.1756 19.2887 18.4295 19.2887 17.509L19.2887 11.7114C19.2887 11.3892 19.0275 11.1281 18.7053 11.1281C18.3832 11.1281 18.122 11.3892 18.122 11.7114L18.122 17.509C18.122 17.7851 17.8982 18.009 17.622 18.009L6.26823 18.009C5.99209 18.009 5.76823 17.7851 5.76823 17.509L5.76823 6.36393C5.76823 6.08779 5.99209 5.86393 6.26823 5.86393L12.1243 5.86393C12.4465 5.86393 12.7077 5.60276 12.7077 5.2806ZM17.4223 4.70081C18.3428 4.70081 19.089 5.44699 19.089 6.36747L19.089 9.65911C19.089 9.98128 18.8278 10.2424 18.5057 10.2424C18.1835 10.2424 17.9223 9.98128 17.9223 9.65911L17.9223 6.7314L13.812 10.8039C13.5831 11.0307 13.2138 11.0289 12.987 10.8001C12.7603 10.5712 12.762 10.2019 12.9908 9.97515L17.1367 5.86747L14.1307 5.86747C13.8085 5.86747 13.5473 5.6063 13.5473 5.28414C13.5473 4.96197 13.8085 4.70081 14.1307 4.70081L17.4223 4.70081Z" fill="currentColor" fill-opacity="0.8" fill-rule="evenodd"/></svg></o-link>
       </o-menu-item>
     </o-menu>
     <button class="theme-btn" id="demoThemeBtn" type="button" title="切换亮/暗主题" aria-label="切换亮暗主题"><span id="demoThemeIco">☾</span></button>
@@ -668,7 +672,7 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
     <div class="wrap hero-split">
       <div>
         <!-- 🔶 .badge → OTag outline（红容器徽标配方经 .od-badge 适配） -->
-        <!-- v0.26：入口标题与详细描述改版；删"查看技术文档""测评工具"按钮，浏览榜单改两个并列按钮 -->
+        <!-- v0.26：入口标题与详细描述改版；删"查看技术文档""评测工具"按钮，浏览榜单改两个并列按钮 -->
         <o-tag class="od-badge" variant="outline">AI INFERENCE BENCHMARK</o-tag>
         <h1>AISBench:<br><em>AI评测领域的统一标尺</em></h1>
         <p class="sub">依托统一评测标准，全面评估AI模型、Agent与推理系统的精度、性能及综合能力，打造客观可信、可横向比较的AI能力评价与行业排名平台。</p>
@@ -728,21 +732,35 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
       </div>
     </div>
   </div>
-  <!-- v0.26：精度测评榜单概览（参照 aisbench_demo.html「推荐榜单总览」六数据集卡片）；🔶 JS innerHTML 注入改 computed ovCards + v-for（结构逐字对齐 renderAccOverview L878-883） -->
-  <div class="sec alt"><!-- v0.37：内联 border-top:0 删除（.sec 分隔线已按主页面 L80 移到底部，该内联成僵尸） -->
+  <!-- v0.50：首页原「精度评测榜单概览」替换为完整的 LLM推理性能图表总览（筛选器固定不可操作，ID 加 home 前缀避免与性能榜单页冲突） -->
+  <div class="sec alt">
     <div class="wrap">
       <div class="sec-hd">
-        <div><h2>精度测评榜单概览</h2><div class="ssub">六大数据集基准的模型精度排行 · 点击卡片查看完整榜单</div></div>
+        <div><h2>LLM推理性能图表总览</h2></div>
       </div>
-      <div class="ov-grid" id="accOverview">
-        <!-- G7 组件化：概览卡 div.ov-card → OCard（#card 插槽承载全部内容，配方同 GCC 主页 L740）；@click 经 attrs 透传到根 -->
-        <o-card class="ov-card" v-for="c in ovCards" :key="c.ds" @click="goToAccDs(c.di)"><template #card>
-          <div class="ov-hd"><h3>{{ c.ds }}</h3><o-tag class="od-tag-blue" variant="outline">精度</o-tag></div>
-          <div class="ov-info">{{ c.desc }}</div>
-          <div class="ov-rank">
-            <div class="ov-rank-item" :class="{ top: i === 0 }" v-for="(r, i) in c.top" :key="r.name"><span class="no">{{ i + 1 }}</span><span class="nm">{{ r.name }}</span><span class="sc">{{ r.score.toFixed(1) }}</span></div>
-          </div>
-        </template></o-card>
+      <p class="note" style="margin-top:0;margin-bottom:16px;color:var(--color-text-3);font-size:var(--fs-tip1);line-height:var(--lh-tip1)">* 当前页面展示的均为示例数据，用于预览平台功能与数据维度，正式评测数据正在接入中，敬请期待。</p>
+      <!-- 固定筛选条件标签（替代筛选器下拉框） -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;align-items:center">
+        <span style="font-size:var(--fs-tip1);color:var(--color-text-3)">模型：</span>
+        <o-tag class="od-tag-blue" variant="outline">deepseek-v4.1 flash</o-tag>
+        <span style="font-size:var(--fs-tip1);color:var(--color-text-3);margin-left:8px">芯片：</span>
+        <o-tag class="od-tag-blue" variant="outline" v-for="n in 9" :key="'chip'+n">芯片{{n}}</o-tag>
+        <span style="font-size:var(--fs-tip1);color:var(--color-text-3);margin-left:8px">上下文：</span>
+        <o-tag class="od-tag-blue" variant="outline">128k/1k</o-tag>
+        <span style="font-size:var(--fs-tip1);color:var(--color-text-3);margin-left:8px">精度：</span>
+        <o-tag class="od-tag-blue" variant="outline">BF16</o-tag>
+        <o-tag class="od-tag-blue" variant="outline">FP8</o-tag>
+      </div>
+      <!-- 三个子 Tab -->
+      <o-tab class="od-ctabs" id="homeAisTabs" transition="" v-model="aisView">
+        <o-tab-pane label="吞吐 vs 交互性" :value="0"></o-tab-pane>
+        <o-tab-pane label="吞吐 vs TTFT 时延" :value="1"></o-tab-pane>
+        <o-tab-pane label="吞吐 vs 端到端时延" :value="2"></o-tab-pane>
+      </o-tab>
+      <!-- 图表区域 -->
+      <div class="chart-box">
+        <div id="homeAisChart" class="od-chart-scroll"></div>
+        <div class="legend" id="homeAisLegend"></div>
       </div>
     </div>
   </div>
@@ -756,6 +774,7 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
       <o-tag class="od-badge" variant="outline">ACCURACY RANKING</o-tag>
       <h1>精度榜单</h1>
       <p class="sub">六大数据集基准的模型精度排行：支持列表模式与图表模式双视图，按分数从高到低排序。</p>
+      <p class="note" style="margin-top:8px;color:var(--color-text-3);font-size:var(--fs-tip1);line-height:var(--lh-tip1)">* 当前页面展示的均为示例数据，用于预览平台功能与数据维度，正式评测数据正在接入中，敬请期待。</p>
     </div>
   </div>
   <!-- v0.26：页头与表格区设计区隔（参照性能榜单"对比分析"标题+副标题样式），标题改名"数据集基准排行榜"，删小字行，视图按钮改名 -->
@@ -808,13 +827,14 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
   </div>
 </section>
 
-<!-- ==================== 性能榜单（推理性能 v0.49 前名对比分析 + 测评记录表 + 小模型表格） ==================== -->
+<!-- ==================== 性能榜单（推理性能 v0.49 前名对比分析 + 评测记录表 + 小模型表格） ==================== -->
 <section class="page" :class="{ show: page === 'perf' }" id="page-perf"><!-- v0.37：内联 display:none 删除，显隐改 .page/.show class 机制（主页面 L59） -->
   <div class="hero mini">
     <div class="wrap">
       <o-tag class="od-badge" variant="outline">PERFORMANCE RANKING</o-tag>
       <h1>性能榜单</h1>
-      <p class="sub">以提交记录为单位的吞吐 / TTFT / E2EL 多维折线对比与测评记录，另附小模型性能表格。</p>
+      <p class="sub">以提交记录为单位的吞吐 / TTFT / E2EL 多维折线对比与评测记录，另附小模型性能表格。</p>
+      <p class="note" style="margin-top:8px;color:var(--color-text-3);font-size:var(--fs-tip1);line-height:var(--lh-tip1)">* 当前页面展示的均为示例数据，用于预览平台功能与数据维度，正式评测数据正在接入中，敬请期待。</p>
     </div>
   </div>
 
@@ -823,6 +843,7 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
       <div class="sec-hd">
         <div><h2>LLM推理性能图表总览</h2></div><!-- 性能榜单图表总览标题 -->
       </div>
+      <p class="note" style="margin-top:0;margin-bottom:16px;color:var(--color-text-3);font-size:var(--fs-tip1);line-height:var(--lh-tip1)">* 当前页面展示的均为示例数据，用于预览平台功能与数据维度，正式评测数据正在接入中，敬请期待。</p>
       <!-- v0.42 用户验收：4 个筛选器改规定组件 OSelect 默认形态（模型单选可搜索；芯片类型/精度多选可清除；上下文单选）；
            原 ODropdown+OButton.od-fdd-btn 摹写与嵌套面板（搜索框/radio/checkbox/清除按钮）整体移除；
            v-model 数据接线不变（aisModel/aisChips/aisCtx/aisPrecs → aisFilteredRows/computed 与 watchers 原样生效） -->
@@ -880,7 +901,7 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
       <div class="sec-hd">
         <div><h2>小模型基准测试表</h2></div>
       </div>
-      <!-- 🔶 同上 → ODataTable（v0.43：12 条分页切片 smPageRows，每页 10 条与测评记录表等高）+ OPagination（复刻 #aisPager 配方） -->
+      <!-- 🔶 同上 → ODataTable（v0.43：12 条分页切片 smPageRows，每页 10 条与评测记录表等高）+ OPagination（复刻 #aisPager 配方） -->
       <o-data-table class="od-tbl" :columns="smColumns" :data="smPageRows" row-key="id" border="row-frame" highlight-current-row></o-data-table>
       <!-- 决策 #74：表格空态提示 -->
       <div class="none" v-if="smPageRows.length === 0" style="text-align:center;padding:24px 0;">暂无数据</div>
@@ -900,13 +921,13 @@ html[data-o-theme="e.dark"] g[fill="#fff"][stroke="#0969DA"]{fill:#161B22;stroke
     <div class="ft-grid">
       <div>
         <div class="logo"><span>AISBench</span></div>
-        <p class="slogan">AI 推理性能测评 · 公开数据平台</p>
+        <p class="slogan">AI 推理性能评测 · 公开数据平台</p>
       </div>
       <div><h5>榜单</h5><o-link class="od-ft-link" href="javascript:void(0)" @click="go('acc')">精度榜单</o-link><o-link class="od-ft-link" href="javascript:void(0)" @click="go('perf')">性能榜单</o-link></div>
       <!-- v0.26：页脚"工具"下放置四个文档入口（支持 PDF 浏览），删除原"技术白皮书" -->
       <div>
         <h5>工具</h5>
-        <o-link class="od-ft-link" href="https://github.com/AISBench/benchmark" target="_blank" rel="noopener">代码仓（GitHub）↗</o-link><!-- v0.35 P2-4：外链补 ↗（同顶栏「测评工具 ↗」约定） -->
+        <o-link class="od-ft-link" href="https://github.com/AISBench/benchmark" target="_blank" rel="noopener">代码仓（GitHub）<svg class="external-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" aria-hidden="true"><path d="M12.7077 5.2806C12.7077 4.95843 12.4465 4.69727 12.1243 4.69727L6.26823 4.69727C5.34775 4.69727 4.60156 5.44346 4.60156 6.36393L4.60156 17.509C4.60156 18.4295 5.34775 19.1756 6.26823 19.1756L17.622 19.1756C18.5425 19.1756 19.2887 18.4295 19.2887 17.509L19.2887 11.7114C19.2887 11.3892 19.0275 11.1281 18.7053 11.1281C18.3832 11.1281 18.122 11.3892 18.122 11.7114L18.122 17.509C18.122 17.7851 17.8982 18.009 17.622 18.009L6.26823 18.009C5.99209 18.009 5.76823 17.7851 5.76823 17.509L5.76823 6.36393C5.76823 6.08779 5.99209 5.86393 6.26823 5.86393L12.1243 5.86393C12.4465 5.86393 12.7077 5.60276 12.7077 5.2806ZM17.4223 4.70081C18.3428 4.70081 19.089 5.44699 19.089 6.36747L19.089 9.65911C19.089 9.98128 18.8278 10.2424 18.5057 10.2424C18.1835 10.2424 17.9223 9.98128 17.9223 9.65911L17.9223 6.7314L13.812 10.8039C13.5831 11.0307 13.2138 11.0289 12.987 10.8001C12.7603 10.5712 12.762 10.2019 12.9908 9.97515L17.1367 5.86747L14.1307 5.86747C13.8085 5.86747 13.5473 5.6063 13.5473 5.28414C13.5473 4.96197 13.8085 4.70081 14.1307 4.70081L17.4223 4.70081Z" fill="currentColor" fill-opacity="0.8" fill-rule="evenodd"/></svg></o-link><!-- v0.35 P2-4：外链补 ↗（同顶栏「评测工具 ↗」约定） -->
         <o-link class="od-ft-link" href="javascript:void(0)" @click="openPdf('GB/T 45087—2024《人工智能 服务器系统性能测试方法》.pdf')">GB/T 45087—2024《人工智能 服务器系统性能测试方法》</o-link>
         <o-link class="od-ft-link" href="javascript:void(0)" @click="openPdf('GB/T 46346-2025《人工智能 计算中心 计算能力评估》.pdf')">GB/T 46346-2025《人工智能 计算中心 计算能力评估》</o-link>
         <o-link class="od-ft-link" href="javascript:void(0)" @click="openPdf('AISBench IEEE标准 2937-2022.pdf')">AISBench IEEE标准 2937-2022</o-link>
@@ -1087,7 +1108,7 @@ var ACC_SCORES={
   "MMMUPro":[74.9,74.2,74.0,72.7,72.3,71.1,69.6,68.4,67.8,67.1,66.3,65.5,64.8,63.9,62.7,61.4,60.2,58.9,57.7,56.4]
 };
 /* v0.29 ⑩：统一方法复现分数 = 官方论文复现分数 + 确定性占位偏移（-1.6 ~ +1.6，步长 0.4），切换口径后排名发生可见变化；
-   首页「精度测评榜单概览」卡片固定官方论文复现口径（直接使用 ACC_SCORES），不随此筛选器联动 */
+   首页「精度评测榜单概览」卡片固定官方论文复现口径（直接使用 ACC_SCORES），不随此筛选器联动 */
 var ACC_SCORES_U={};
 ACC_DS.forEach(function(ds,di){
   ACC_SCORES_U[ds]=ACC_SCORES[ds].map(function(v,mi){
@@ -1096,7 +1117,7 @@ ACC_DS.forEach(function(ds,di){
 });
 function accScore(ds,mi,repro){return (repro==="unified"?ACC_SCORES_U:ACC_SCORES)[ds][mi];}/* 🔶 签名微调：原型读全局 accRepro → 显式 repro 入参（状态入 Vue data；选取表达式逐字） */
 var ACC_EVAL={"GPQA Diamond":"2026-10-18","DeepSWE":"2026-10-20","TerminalBench2.1":"2026-10-22","TerminalBench4.0":"2026-10-24","AutomationBench":"2026-10-26","MMMUPro":"2026-10-28"};
-/* v0.26：数据集简介（用于首页精度测评榜单概览卡片） */
+/* v0.26：数据集简介（用于首页精度评测榜单概览卡片） */
 var ACC_DESC={
   "GPQA Diamond":"研究生级 Google-Proof 问答，考察模型在科学领域的深度推理能力",
   "DeepSWE":"软件工程全流程评测，考察模型在真实代码库中的开发与调试能力",
@@ -1205,16 +1226,16 @@ var AIS=[
  {vendor:"寒武纪", sys:"MLU590 推理服务器", model:"Qwen3 32B", date:"2026-10-26", acc:"MLU590", fw:"MagicMind", prec:"FP16", ctx:"1k/1k", x:[1260,8000,12700,15600], y0:[1260,1000,794,488], y1:[440,650,1030,1530], y2:[2900,4000,5700,8100], cards:32}
 ];
 var CONC=[1,8,16,32];
-var AIS_METRICS=["输出吞吐 tokens/s","单卡输出吞吐","TTFT 平均 ms","TTFT P90 ms","TPOT 平均 ms","TPOT P90 ms","E2EL 平均 ms","E2EL P90 ms","总请求数","QPS"];
+var AIS_METRICS=["输出吞吐（tokens/s/user）","单卡输出吞吐","TTFT 平均 ms","TTFT P90 ms","TPOT 平均 ms","TPOT P90 ms","E2EL 平均 ms","E2EL P90 ms","总请求数","QPS"];
 var PER=10;
 /* 🔶 原型 L914-941 renderModelList / chipPanel / precPanel innerHTML 与事件接线 → OInput v-model + computed filteredModels + ORadioGroup / OCheckboxGroup v-model + clearChips/clearPrecs 等价替代；L942-955 aisFiltered() 四条过滤判定式逐字迁入 computed aisFilteredRows */
 function chipName(c){return c[0]+" "+c[1]+" ("+c[2]+")";}
 var PREC_OPTIONS=["BF16","FP8","INT8","FP16"];/* 🔶 原型 L937 renderModelList 内联数组 → 常量提升（字面值逐字；「清除选择」置空行为由 clearChips/clearPrecs 等价承接） */
 /* 🔶 原型 L942-955 aisFiltered()（DOM 读选中项）→ computed aisFilteredRows（读 Vue 状态；四条过滤判定式逐字保持） */
 var AIS_VIEWS=[
-  {xl:"交互性（输出吞吐/并发数）",yl:"输出吞吐 tokens/s",yi:"y0"},
-  {xl:"TTFT P90（ms）",yl:"输出吞吐 tokens/s",yi:"y1"},
-  {xl:"E2EL P90（ms）",yl:"输出吞吐 tokens/s",yi:"y2"}
+  {xl:"交互性（tokens/s/chip）",yl:"输出吞吐（tokens/s/user）",yi:"y0"},
+  {xl:"TTFT P90（ms）",yl:"输出吞吐（tokens/s/user）",yi:"y1"},
+  {xl:"E2EL P90（ms）",yl:"输出吞吐（tokens/s/user）",yi:"y2"}
 ];
 /* 🔶 原型 L956 `var aisView=0` → Vue data；L962-968 [data-av] 点击接线 → OTab v-model + watcher */
 /* ==================== 小模型表格 ==================== */
@@ -1225,7 +1246,7 @@ var SMALL=[
   {vendor:"华为",sys:"Atlas 300I Duo",model:"Yolov8n",date:"2026-09-21",acc:"61%",lat:"12ms",thr:"586900"},
   {vendor:"寒武纪",sys:"MLU370-X8",model:"Resnet50",date:"2026-09-25",acc:"74%",lat:"24ms",thr:"268500"},
   {vendor:"寒武纪",sys:"MLU370-X8",model:"Bert-Large",date:"2026-09-28",acc:"86%",lat:"31ms",thr:"74200"},
-  /* v0.43（用户指令）：小模型表格与测评记录表同规格——扩至 12 条（首页 10 条与测评记录表等高）+ 每页 10 条分页器 */
+  /* v0.43（用户指令）：小模型表格与评测记录表同规格——扩至 12 条（首页 10 条与评测记录表等高）+ 每页 10 条分页器 */
   {vendor:"燧原",sys:"云燮 i20",model:"Resnet50",date:"2026-10-02",acc:"73%",lat:"21ms",thr:"352800"},
   {vendor:"燧原",sys:"云燮 i20",model:"Yolov8n",date:"2026-10-05",acc:"59%",lat:"14ms",thr:"498600"},
   {vendor:"沐曦",sys:"曦思 N260",model:"Bert-Large",date:"2026-10-09",acc:"85%",lat:"28ms",thr:"89400"},
@@ -1329,9 +1350,10 @@ function renderAccScatter(rows){
    L859-871 [data-v] 页签接线 / accRepro change 接线 / renderAcc() 初始调用 → Vue watcher（accViewIdx/accDs/accRepro）+ mounted 等价承接 */
 
 /* 🔶 原型 L969-970 `function renderAisChart(){var recs=aisFiltered(),v=AIS_VIEWS[aisView];...}` → 签名显式化 renderAisChart(recs,v)
-  （全局状态读取改为入参；构建代码逐字）；调用点 = mounted 初始渲染 + 筛选器/视图 watcher，等价于原型 aisApply() 与 [data-av] 接线 */
-function renderAisChart(recs,v){
-  var box=document.getElementById("aisChart"),leg=document.getElementById("aisLegend");
+  （全局状态读取改为入参；构建代码逐字）；调用点 = mounted 初始渲染 + 筛选器/视图 watcher，等价于原型 aisApply() 与 [data-av] 接线
+  v0.49：新增可选参数 boxId/legId，供首页概览 Tab3 使用 homeAisChart/homeAisLegend 避免 ID 冲突 */
+function renderAisChart(recs,v,boxId,legId){
+  var box=document.getElementById(boxId||"aisChart"),leg=document.getElementById(legId||"aisLegend");
   if(!recs.length){box.innerHTML='<p class="none">当前筛选组合无命中记录，请调整筛选器。</p>';leg.innerHTML="";return;}
   var W=1040,H=380,L=80,Rp=30,T=24,B=52;
   var xmax=0,ymax=0;
@@ -1360,7 +1382,7 @@ function renderAisChart(recs,v){
   });
   s+='</svg>';
   box.innerHTML=s;
-  leg.innerHTML=recs.map(function(r,ri){return '<span>'+dotHtml(ri)+r.vendor+' '+r.sys+' · '+r.fw+' · '+r.prec+'（'+r.date+'）</span>';}).join("");
+  leg.innerHTML=recs.map(function(r,ri){return '<span>'+dotHtml(ri)+'芯片'+(ri+1)+' · '+r.prec+'（'+r.date+'）</span>';}).join("");
   box.querySelectorAll("[ais-tip]").forEach(function(c){
     c.addEventListener("mouseover",function(e){
       var d=JSON.parse(decodeURIComponent(c.getAttribute("ais-tip")));
@@ -1411,7 +1433,7 @@ const app = Vue.createApp({
     accTableRows(){return this.accRowsNow.map(function(r,i){return Object.assign({},r,{id:i});});},
     accColumns(){
       /* 🔶 原型 L355 thead（列序/列名/排序列 64px → column.width）+ L752-757 行单元格（rank/mname+msub/score-big/查看链接 → formatter VNode；
-         测试方法列内联 onclick="openMethod(DS)" → v0.43 用户改判：与性能榜单测评记录表一致，用 OButton.od-btn-view（outline sm「查看」）替代 OLink */
+         测试方法列内联 onclick="openMethod(DS)" → v0.43 用户改判：与性能榜单评测记录表一致，用 OButton.od-btn-view（outline sm「查看」）替代 OLink */
       var vm=this,ds=ACC_DS[this.accDs];
       return [
         {key:"rank",label:"排序",width:64,formatter:function(o){return Vue.h("span",{class:"rank"+(o.rowIndex<3?" top":"")},String(o.rowIndex+1));}},
@@ -1459,11 +1481,11 @@ const app = Vue.createApp({
       return [
         {key:"vendor",label:"厂商"},{key:"sys",label:"整机系统"},{key:"model",label:"模型"},{key:"date",label:"提交日期"},
         {key:"acc",label:"加速器"},{key:"fw",label:"推理框架"},{key:"prec",label:"精度"},{key:"ctx",label:"上下文长度"},
-        {key:"act",label:"测评记录",formatter:function(o){return Vue.h(window.opendesign.OButton,{class:"od-btn-view",variant:"outline",onClick:function(){vm.openAisModal(o.row.id);}},"查看");}}
+        {key:"act",label:"评测记录",formatter:function(o){return Vue.h(window.opendesign.OButton,{class:"od-btn-view",variant:"outline",onClick:function(){vm.openAisModal(o.row.id);}},"查看");}}
       ];
     },
     smPageRows(){
-      /* v0.43（用户指令）：与测评记录表同规格——全量 SMALL 渲染+切片当前页（id=全局行号，供 openSmallModal） */
+      /* v0.43（用户指令）：与评测记录表同规格——全量 SMALL 渲染+切片当前页（id=全局行号，供 openSmallModal） */
       var p=this.smPage;
       return SMALL.map(function(s,i){return Object.assign({},s,{id:i});}).slice((p-1)*PER,p*PER);
     },
@@ -1475,7 +1497,7 @@ const app = Vue.createApp({
         {key:"vendor",label:"厂商"},{key:"sys",label:"被测系统"},{key:"model",label:"模型"},{key:"date",label:"提交日期"},
         {key:"acc",label:"准确率"},{key:"lat",label:"延迟"},
         {key:"thr",label:"吞吐量（samples/s）",formatter:function(o){return Vue.h("span",{class:"mono"},o.cellValue);}},
-        {key:"act",label:"测评记录",formatter:function(o){return Vue.h(window.opendesign.OButton,{class:"od-btn-view",variant:"outline",onClick:function(){vm.openSmallModal(o.row.id);}},"查看");}}
+        {key:"act",label:"评测记录",formatter:function(o){return Vue.h(window.opendesign.OButton,{class:"od-btn-view",variant:"outline",onClick:function(){vm.openSmallModal(o.row.id);}},"查看");}}
       ];
     }
   },
@@ -1501,7 +1523,14 @@ const app = Vue.createApp({
     },
     renderAisChartNow(){
       var vm=this;
-      this.$nextTick(function(){renderAisChart(vm.aisFilteredRows,AIS_VIEWS[vm.aisView]);});
+      this.$nextTick(function(){
+        /* v0.50：首页始终渲染到 homeAisChart；性能榜单页渲染到 aisChart */
+        if(vm.page==="home"){
+          renderAisChart(vm.aisFilteredRows,AIS_VIEWS[vm.aisView],"homeAisChart","homeAisLegend");
+        }else{
+          renderAisChart(vm.aisFilteredRows,AIS_VIEWS[vm.aisView]);
+        }
+      });
     },
     go(p){
       /* 🔶 原型 L613-619 go()：class show/nav on 切换 → 模板 :class 绑定；重绘与回顶逐字 */
@@ -1633,7 +1662,7 @@ const app = Vue.createApp({
       /* 🔶 原型 L1110-1130 openSmallModal()：复用 aisModal 弹窗；全部 kv 文案与数据表构建表达式逐字 */
       var s=SMALL[i];
       this.aisMTitle=s.vendor+" "+s.sys+" · "+s.model;
-      this.aisMSub="提交日期 "+s.date+" · 小模型测评记录";
+      this.aisMSub="提交日期 "+s.date+" · 小模型评测记录";
       this.aisMOv=
         kvRow("厂商",s.vendor)+kvRow("被测系统",s.sys)+kvRow("模型",s.model)+kvRow("提交日期",s.date);
       this.aisMHw=
